@@ -1,0 +1,9 @@
+# Core binary format, reference NumPy inference, calibration & tests
+numpy>=1.26.0
+pytest>=8.0.0
+
+# GPU distillation & STE int8 QAT training (train_lm.py)
+torch>=2.3.0
+transformers>=4.46.0
+huggingface-hub>=0.25.0
+pyarrow>=16.0.0

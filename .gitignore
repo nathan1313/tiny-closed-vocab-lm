@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Swift
+swift/.build/
+swift/.swiftpm/
+*.xcodeproj
+*.xcworkspace
+
+# Kotlin / Gradle
+kotlin/.gradle/
+kotlin/build/
+*.class
+*.jar
+
+# Trained model weights & caches (do not commit binaries)
+*.bin
+*.pt
+*.pth
+*.safetensors
+.DS_Store
