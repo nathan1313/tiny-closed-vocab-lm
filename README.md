@@ -30,6 +30,18 @@ Originally engineered to power synchronous, 100% offline next-word prediction an
 
 ## Architecture & Parameter Budget
 
+```mermaid
+flowchart TD
+    T1["Teacher 1: Qwen3-8B-Base (55% bf16)"] --> DIST["Sequential Closed-Vocab Distillation & Procrustes SVD Alignment"]
+    T2["Teacher 2: Falcon3-7B-Base (45% bf16)"] --> DIST
+    DIST --> QAT["4-Layer Causal Transformer (SwiGLU + RoPE + STE int8 QAT)"]
+    QAT --> BIN["AACL v2 Quantized Binary (2.96 MB, Per-Row int8)"]
+    BIN --> IOS["Swift 6 Accelerate vDSP Runtime (KV-Cached Beam Search)"]
+    BIN --> AND["Pure Kotlin / JVM Runtime (KV-Cached Beam Search)"]
+    IOS <--> KNN["KNNM Persistent Per-User kNN-LM Memory (<0.15 ms)"]
+    AND <--> KNN
+```
+
 Reference production configuration (`V = 5,961`, `D = 192`, `L = 4`, `H = 6`, `F = 512`, `T = 32`):
 
 | Component | Shape / Spec | Storage |
